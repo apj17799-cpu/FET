@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Viewer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='py_style.css') }}">
+</head>
+
+<body onclick="enterFullscreen()">
+
+    <!-- Hover trigger -->
+    <div class="hover-zone"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="title">📁 FILES</div>
+
+        <span onclick="openCode('1_classical.py')">1_classical</span>
+        <span onclick="openCode('2_path_astar.py')">2_astar_path</span>
+        <span onclick="openCode('2_path_bfsdfs.py')">2_bfsdfs_path</span>
+        <span onclick="openCode('3_bayes_email.py')">3_bayes_email</span>
+        <span onclick="openCode('3_bayes_medical.py')">3_bayes_medical</span>
+        <span onclick="openCode('3_bayes_weather.py')">3_bayes_weather</span>
+        <span onclick="openCode('4_naive_easy.py')">4_naive_easy</span>
+        <span onclick="openCode('4_naive_hard.py')">4_naive_hard</span>
+        <span onclick="openCode('5_bayes_inference.py')">5_bayes_inference</span>
+        <span onclick="openCode('6_markove_fwd.py')">6_markove_fwd</span>
+        <span onclick="openCode('6_kalman.py')">6_kalman</span>
+        <span onclick="openCode('7_bay_net_car.py')">7_bay_net_car</span>
+        <span onclick="openCode('7_bay_net_medical.py')">7_bay_net_medical</span>
+        <span onclick="openCode('7_bay_net_student.py')">7_bay_net_student</span>
+        <span onclick="openCode('8_particle_drone.py')">8_particle_drone</span>
+        <span onclick="openCode('8_particle_person.py')">8_particle_person</span>
+        <span onclick="openCode('8_particle_robot.py')">8_particle_robot</span>
+        <span onclick="openCode('9_utility_investment.py')">9_utility_investment</span>
+        <span onclick="openCode('9_utility_treatment.py')">9_utility_treatment</span>
+        <span onclick="openCode('10_pennies.py')">10_pennies</span>
+        <span onclick="openCode('10_prisoner.py')">10_prisoner</span>
+        <span onclick="openCode('11_additional.py')">11_additional</span>
+    </div>
+
+    <!-- Background -->
+    <div class="viewport_1">
+        <img src="{{ url_for('static', path='images/bg.png') }}" alt="bg">
+    </div>
+
+    <script>
+        function openCode(filename) {
+            const url = `/static/code/${filename}`;
+            window.open(url, '_self');
+        }
+
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>
